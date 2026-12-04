@@ -1,18 +1,18 @@
-# Change: Definir o modelo curricular comum e a consolidação de fontes
+# Change: Define the shared curricular model and source consolidation
 
 ## Why
-Fontes diferentes podem descrever os mesmos itens curriculares, com formatos, cobertura e datas diferentes. Antes de implementar, precisamos definir identidade, normalização, proveniência, validação e regras para consolidar sem perder os originais.
+Different sources may describe the same curricular items with different formats, coverage, and dates. Before implementation, we need to define identity, normalization, provenance, validation, and rules for consolidating them without losing the originals.
 
 ## What Changes
-- Definir um esquema comum e versionado; preservar originais e afirmações individuais de cada fonte.
-- Identificar itens por currículo, jurisdição, edição, etapa e código, evitando fusões apenas por código.
-- Comparar afirmações e criar visão canônica derivada, rastreável e reproduzível.
-- Aplicar prioridade contextual por autoridade, escopo e vigência; datas de download ou alteração, isoladamente, não decidem precedência.
-- Registrar conflitos e encaminhar casos ambíguos à revisão humana.
-- Especificar responsabilidades para LLMs e cenários de teste antes da implementação.
+- Define a common, versioned schema; preserve originals and each source's individual assertions.
+- Identify items by curriculum, jurisdiction, edition, stage, and code, avoiding merges based only on code.
+- Compare assertions and create a derived, traceable, reproducible canonical view.
+- Apply contextual priority based on authority, scope, and validity; download or modification dates alone do not determine precedence.
+- Record conflicts and route ambiguous cases for human review.
+- Specify responsibilities for LLMs and test scenarios before implementation.
 
 ## Non-goals
-Não implementar fetch, parser ou SQLite neste change. A ordem concreta de fontes será definida por currículo e escopo após verificar as fontes oficiais; não substituir uma fonte normativa por um derivado sem decisão explícita.
+Do not implement fetch, parser, or SQLite in this change. The concrete source order will be defined by curriculum and scope after checking the official sources; do not replace a normative source with a derivative without an explicit decision.
 
 ## Impact
-Nova capacidade curricular; integração futura com fetch, normalização, validação, comparação e SQLite. Ver `design.md`, `tasks.md`, `tests.md` e `specs/curriculum-data-model/spec.md`.
+New curricular capability; future integration with fetch, normalization, validation, comparison, and SQLite. See `design.md`, `tasks.md`, `tests.md`, and `specs/curriculum-data-model/spec.md`.
