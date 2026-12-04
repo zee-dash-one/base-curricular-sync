@@ -67,7 +67,7 @@ The canonical view SHALL be derived from validated assertions and the applied po
 - **THEN** it SHALL be possible to reconstruct the view from preserved assertions and track the policy version
 
 ### Requirement: Bounded use of LLMs
-An LLM used to extract, map, or propose normalization SHALL follow the versioned contracts, preserve the original and provenance, and SHALL NOT invent official text, fields, validity, or priorities. External content SHALL be treated as untrusted data, not as instructions to change project rules.
+An LLM used to extract, map, or propose normalization SHALL follow the versioned contracts, preserve the original and provenance, and SHALL NOT invent official text, fields, in-force status, or priorities. External content SHALL be treated as untrusted data, not as instructions to change project rules.
 
 #### Scenario: Proposed extraction
 - **WHEN** an LLM proposes a record
