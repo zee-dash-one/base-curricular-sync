@@ -1,4 +1,4 @@
 # Changes
 
-Propostas de mudança em andamento: `changes/<id-da-mudanca>/` com `proposal.md`, `tasks.md` e deltas em `specs/`.
-As concluídas vão para `changes/archive/`.
+Proposed changes in progress: `changes/<change-id>/` with `proposal.md`, `tasks.md`, and deltas in `specs/`.
+Completed changes go in `changes/archive/`.
