@@ -1,3 +1,3 @@
 # Specs
 
-Especificações atuais (fonte da verdade), uma pasta por capacidade: `specs/<capacidade>/spec.md`.
+Current specifications (the source of truth), one folder per capability: `specs/<capability>/spec.md`.
