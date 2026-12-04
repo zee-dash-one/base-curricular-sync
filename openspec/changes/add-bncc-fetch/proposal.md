@@ -1,23 +1,23 @@
-# Change: Buscar dados oficiais da BNCC (fetch)
+# Change: Fetch Official BNCC Data (`fetch`)
 
 ## Why
-O pipeline precisa de uma primeira etapa confiável que baixe os documentos oficiais do MEC e os guarde exatamente como vieram, para que as etapas seguintes (clean, validate, diff, upsert) possam rodar de forma repetível.
+The pipeline needs a reliable first step that downloads the official MEC documents and stores them exactly as received, so the subsequent stages (`clean`, `validate`, `diff`, `upsert`) can run repeatably.
 
 ## What Changes
-- Novo script Python `fetch` que roda no servidor do usuário
-- Baixa as fontes oficiais listadas em `sources.toml`
-- Grava os arquivos brutos em `data/raw/<AAAA-MM-DD>/` (staging em arquivos, não em SQLite)
-- Mantém um `state.json` só com a **última versão boa** de cada fonte e a sua origem (PDF oficial ou repositório, versão, data, hash)
-- Erros não são registrados; só um contador `falhas_consecutivas` por fonte
-- Não altera nem interpreta o conteúdo baixado
+- A new Python `fetch` script that runs on the user's server
+- Downloads the official sources listed in `sources.toml`
+- Saves raw files in `data/raw/<AAAA-MM-DD>/` (file-based staging, not in SQLite)
+- Maintains a `state.json` containing only the **last known good version** of each source and its provenance (official PDF or repository, version, date, hash)
+- Errors are not recorded; only a `falhas_consecutivas` counter per source is kept
+- Does not alter or interpret the downloaded content
 
-## Decisões de design
-**Staging em arquivos, não em SQLite.** O dado bruto fica imutável e auditável, o SHA-256 mostra se a fonte mudou, as etapas seguintes rodam sem baixar de novo, e o SQLite fica só como destino final.
+## Design Decisions
+**File-based staging, not SQLite.** The raw data remains immutable and auditable, the SHA-256 shows whether a source has changed, the subsequent stages can run without downloading again, and SQLite remains only the final destination.
 
-**Rastro mínimo.** O que importa é saber qual versão deu certo por último e de onde veio. Logs de erro não ajudam nessa decisão, então só se guarda o contador de falhas.
+**Minimal trace.** What matters is knowing which version last succeeded and where it came from. Error logs do not help with that decision, so only the failure counter is stored.
 
-**Testes primeiro.** Os testes vermelhos (caminhos de erro) e verdes (caminhos de sucesso) estão definidos em `tests.md` antes do código; o azul é a refatoração final.
+**Tests first.** The red tests (error paths) and green tests (success paths) are defined in `tests.md` before the code; blue is the final refactoring.
 
 ## Impact
-- Novas capacidades: `fetch`
-- Código afetado: `src/fetch.py`, `sources.toml`, `data/raw/` e `state.json` (no .gitignore)
+- New capability: `fetch`
+- Affected files: `src/fetch.py`, `sources.toml`, `data/raw/`, and `state.json` (in `.gitignore`)
