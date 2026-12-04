@@ -7,7 +7,7 @@ Different sources may describe the same curricular items with different formats,
 - Define a common, versioned schema; preserve originals and each source's individual assertions.
 - Identify items by curriculum, jurisdiction, edition, stage, and code, avoiding merges based only on code.
 - Compare assertions and create a derived, traceable, reproducible canonical view.
-- Apply contextual priority based on authority, scope, and validity; download or modification dates alone do not determine precedence.
+- Apply contextual priority based on authority, scope, and in-force status; download or modification dates alone do not determine precedence.
 - Record conflicts and route ambiguous cases for human review.
 - Specify responsibilities for LLMs and test scenarios before implementation.
 
