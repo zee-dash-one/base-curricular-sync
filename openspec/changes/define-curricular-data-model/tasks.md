@@ -2,7 +2,7 @@
 - [ ] 1.1 Verify the composite identity and fields against official examples; distinguish curricular edition from artifact version.
 - [ ] 1.2 Define a versioned schema, curriculum-specific normalization rules, and equivalence criteria.
 - [ ] 1.3 Define preservation of raw files, assertions, conflicts, decisions, and the SQLite model.
-- [ ] 1.4 Define sources, authority, validity, and a versioned policy by curriculum and scope.
+- [ ] 1.4 Define sources, authority, in-force status, and a versioned policy by curriculum and scope.
 - [ ] 1.5 Define validations and human-review criteria, including for LLM-based extractions.
 - [ ] 1.6 Review the fetch proposal and align its latest-fetch status with evidence storage, without assuming infinite retention.
 
