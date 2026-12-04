@@ -1,29 +1,29 @@
-# Testes do fetch (escritos antes do código)
+# Fetch Tests (Written Before the Code)
 
-Ciclo: **vermelho** (o teste é escrito e falha) → **verde** (o código mínimo faz passar) → **azul** (refatorar sem quebrar nenhum teste).
+Cycle: **red** (the test is written and fails) → **green** (the minimum code makes it pass) → **blue** (refactor without breaking any tests).
 
-Todos usam um servidor HTTP local falso e uma pasta temporária. Nenhum teste acessa o MEC de verdade.
+All tests use a fake local HTTP server and a temporary directory. No test accesses the MEC for real.
 
-## Vermelhos: caminhos que dão errado (escrever primeiro)
-| ID | Cenário | Esperado |
+## Red: Failure Paths (Write First)
+| ID | Scenario | Expected |
 |---|---|---|
-| V1 | Fonte responde 500 em todas as tentativas | `falhas_consecutivas` sobe 1; resto do `state.json` igual; saída diferente de zero |
-| V2 | Fonte dá timeout | o mesmo de V1 |
-| V3 | Uma fonte falha e outra funciona | a que funciona é gravada; a que falhou só ganha o contador |
-| V4 | Download interrompido no meio | nenhum arquivo parcial em `data/raw/`; `state.json` anterior válido |
-| V5 | `state.json` ausente ou corrompido | tratado como primeira execução, sem travar |
-| V6 | Resposta 200 com corpo vazio | tratada como falha |
-| V7 | Falha não grava mensagem de erro em lugar nenhum | `state.json` não tem campo de erro |
+| V1 | Source returns 500 on every attempt | `falhas_consecutivas` increases by 1; the rest of `state.json` remains the same; non-zero exit code |
+| V2 | Source times out | Same as V1 |
+| V3 | One source fails and another succeeds | The successful one is saved; the failed one only gets the counter |
+| V4 | Download interrupted midway | No partial file in `data/raw/`; previous `state.json` remains valid |
+| V5 | `state.json` missing or corrupted | Treated as the first run, without crashing |
+| V6 | 200 response with an empty body | Treated as a failure |
+| V7 | Failure does not record an error message anywhere | `state.json` has no error field |
 
-## Verdes: caminhos que dão certo
-| ID | Cenário | Esperado |
+## Green: Success Paths
+| ID | Scenario | Expected |
 |---|---|---|
-| G1 | Primeiro download com sucesso | arquivo idêntico byte a byte; entrada completa no `state.json` |
-| G2 | Segunda execução, conteúdo igual | reportada `unchanged` |
-| G3 | Segunda execução, conteúdo diferente | reportada `changed`; entrada substituída |
-| G4 | Sucesso depois de falhas | `falhas_consecutivas` volta a 0 |
-| G5 | Origem registrada | `origem_tipo`, `origem_nome`, `url` e `versao` corretos para PDF e para repositório |
-| G6 | Duas execuções seguidas sem mudança | `state.json` igual, exceto `baixado_em` |
+| G1 | First successful download | File is byte-for-byte identical; complete entry in `state.json` |
+| G2 | Second run, same content | Reported as `unchanged` |
+| G3 | Second run, different content | Reported as `changed`; entry replaced |
+| G4 | Success after failures | `falhas_consecutivas` returns to 0 |
+| G5 | Provenance recorded | `origem_tipo`, `origem_nome`, `url`, and `versao` are correct for both PDF and repository |
+| G6 | Two consecutive runs with no change | `state.json` is the same, except for `baixado_em` |
 
-## Azuis: refatoração
-Depois que tudo estiver verde, melhorar o código (separar download, hash e estado em funções; nomes claros) sem alterar nenhum teste. Se um teste precisar mudar, a mudança vem primeiro como proposta em `openspec/changes/`.
+## Blue: Refactoring
+After everything is green, improve the code (separate download, hash, and state into functions; use clear names) without changing any tests. If a test needs to change, first propose the change in `openspec/changes/`.
