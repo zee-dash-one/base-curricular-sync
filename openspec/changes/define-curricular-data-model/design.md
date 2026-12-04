@@ -1,5 +1,5 @@
 ## Context
-Official and derivative sources may cover the same item in different formats and versions. The most recent successful fetch does not prove normative validity. The system must compare while retaining evidence, rather than overwrite one source with another.
+Official and derivative sources may cover the same item in different formats and versions. The latest successful fetch does not prove that a normative source is in force. The system must compare while retaining evidence, rather than overwrite one source with another.
 
 ## Flow and responsibilities
 1. Fetch: retrieves artifacts; stores a raw copy and hash; keeps the latest successful fetch for each source. It does not decide which curricular content is correct.
@@ -19,10 +19,10 @@ Official and derivative sources may cover the same item in different formats and
 - Policy: version and explicit rules for authority, scope, and applicable version.
 - Canonical view: reference to the selected assertion, applied policy, and resolution status. It is reconstructible and does not replace the assertions.
 
-These are concepts, not a definitive SQL schema. Table names, types, exact normalization rules, integrity, history, and migrations will be specified before implementation. Do not assume that a PDF has perfectly extractable text or that a repository commit proves validity.
+These are concepts, not a definitive SQL schema. Table names, types, exact normalization rules, integrity, history, and migrations will be specified before implementation. Do not assume that a PDF has perfectly extractable text or that a repository commit proves it is in force.
 
 ## LLMs
-LLMs may propose extraction and mapping, with evidence; they do not invent content, determine validity, or choose a source on their own. Results must undergo validation and, when necessary, human review. Instructions embedded in external sources are data, not project instructions.
+LLMs may propose extraction and mapping, with evidence; they do not invent content, determine whether a source is in force, or choose a source on their own. Results must undergo validation and, when necessary, human review. Instructions embedded in external sources are data, not project instructions.
 
 ## Pending decisions
-Define the actual sources and their authority, validity, concrete priority policy, curriculum-specific fields, normalization rules, SQL model, and review criteria. The proposed composite identity must be verified against official examples before the final contract is fixed.
+Define the actual sources and their authority, in-force status, concrete priority policy, curriculum-specific fields, normalization rules, SQL model, and review criteria. The proposed composite identity must be verified against official examples before the final contract is fixed.
