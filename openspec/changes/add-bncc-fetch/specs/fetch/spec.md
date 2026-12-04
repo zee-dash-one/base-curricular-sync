@@ -1,63 +1,63 @@
 ## ADDED Requirements
 
-### Requirement: Download das fontes oficiais
-O sistema SHALL baixar cada fonte listada em `sources.toml` e gravar o arquivo bruto, sem modificá-lo, em `data/raw/<AAAA-MM-DD>/`.
+### Requirement: Download Official Sources
+The system SHALL download each source listed in `sources.toml` and save the raw file, without modifying it, in `data/raw/<AAAA-MM-DD>/`.
 
-#### Scenario: Download bem-sucedido
-- **WHEN** o fetch é executado e a fonte responde com HTTP 200
-- **THEN** o arquivo é gravado byte a byte como recebido
-- **AND** o `state.json` é atualizado para essa fonte
+#### Scenario: Successful download
+- **WHEN** the fetch is run and the source responds with HTTP 200
+- **THEN** the file is saved byte for byte as received
+- **AND** `state.json` is updated for that source
 
-#### Scenario: Falha em uma fonte
-- **WHEN** uma fonte falha após as novas tentativas
-- **THEN** nenhum detalhe do erro é gravado
-- **AND** apenas o contador `falhas_consecutivas` dessa fonte é incrementado
-- **AND** a última versão boa continua intacta no `state.json`
-- **AND** as demais fontes continuam sendo baixadas
-- **AND** o processo termina com código de saída diferente de zero
+#### Scenario: Failure of a source
+- **WHEN** a source fails after the retries
+- **THEN** no error details are recorded
+- **AND** only that source's `falhas_consecutivas` counter is incremented
+- **AND** the last known good version remains intact in `state.json`
+- **AND** the other sources continue to be downloaded
+- **AND** the process exits with a non-zero exit code
 
-### Requirement: Estado da última versão boa
-O sistema SHALL manter um `state.json` com, para cada fonte, apenas a última versão baixada com sucesso e a sua origem.
+### Requirement: State of the Last Known Good Version
+The system SHALL maintain a `state.json` containing, for each source, only the last successfully downloaded version and its provenance.
 
-Campos por fonte:
-- `origem_tipo`: `pdf_oficial` ou `repositorio`
-- `origem_nome`: nome legível (ex.: "BNCC - MEC", "bncc-dev/bncc-dados")
-- `url`: endereço de onde veio
-- `versao`: data de publicação/modificação do PDF, ou o commit do repositório
-- `baixado_em`: data/hora do download
-- `sha256` e `tamanho`
-- `arquivo`: caminho em `data/raw/`
-- `falhas_consecutivas`: contador, zerado a cada sucesso
+Fields per source:
+- `origem_tipo`: `pdf_oficial` or `repositorio`
+- `origem_nome`: human-readable name (e.g., "BNCC - MEC", "bncc-dev/bncc-dados")
+- `url`: address the content came from
+- `versao`: PDF publication/modification date, or repository commit
+- `baixado_em`: download date/time
+- `sha256` and `tamanho`
+- `arquivo`: path in `data/raw/`
+- `falhas_consecutivas`: counter, reset to zero after each success
 
-#### Scenario: Primeiro sucesso
-- **WHEN** uma fonte é baixada com sucesso pela primeira vez
-- **THEN** o `state.json` passa a ter a entrada dessa fonte com todos os campos
+#### Scenario: First success
+- **WHEN** a source is downloaded successfully for the first time
+- **THEN** `state.json` contains an entry for that source with all fields
 
-#### Scenario: Novo sucesso substitui o anterior
-- **WHEN** uma fonte é baixada com sucesso e já havia uma entrada
-- **THEN** a entrada é substituída pela nova
-- **AND** `falhas_consecutivas` volta a 0
+#### Scenario: New success replaces the previous one
+- **WHEN** a source is downloaded successfully and an entry already exists
+- **THEN** the entry is replaced with the new one
+- **AND** `falhas_consecutivas` returns to 0
 
-#### Scenario: Falha não apaga o estado
-- **WHEN** uma fonte falha
-- **THEN** os campos de versão, origem e hash anteriores permanecem inalterados
+#### Scenario: Failure does not erase state
+- **WHEN** a source fails
+- **THEN** the previous version, provenance, and hash fields remain unchanged
 
-### Requirement: Detecção de mudança
-O sistema SHALL comparar o SHA-256 baixado com o do `state.json`.
+### Requirement: Change Detection
+The system SHALL compare the downloaded SHA-256 with the one in `state.json`.
 
-#### Scenario: Fonte sem mudança
-- **WHEN** o hash é igual ao da última versão boa
-- **THEN** a fonte é reportada como `unchanged`
-- **AND** as etapas seguintes podem ser puladas
+#### Scenario: Source unchanged
+- **WHEN** the hash matches that of the last known good version
+- **THEN** the source is reported as `unchanged`
+- **AND** subsequent stages can be skipped
 
-#### Scenario: Fonte alterada
-- **WHEN** o hash difere do da última versão boa
-- **THEN** a fonte é reportada como `changed`
+#### Scenario: Source changed
+- **WHEN** the hash differs from that of the last known good version
+- **THEN** the source is reported as `changed`
 
-### Requirement: Escrita atômica
-O sistema SHALL gravar cada download e o `state.json` em arquivo temporário e renomeá-los só após a conclusão e a verificação do hash.
+### Requirement: Atomic Writes
+The system SHALL write each download and `state.json` to a temporary file and rename them only after completion and hash verification.
 
-#### Scenario: Interrupção no meio do download
-- **WHEN** o processo é interrompido durante um download
-- **THEN** nenhum arquivo parcial permanece em `data/raw/`
-- **AND** o `state.json` anterior permanece válido
+#### Scenario: Interruption during download
+- **WHEN** the process is interrupted during a download
+- **THEN** no partial file remains in `data/raw/`
+- **AND** the previous `state.json` remains valid
