@@ -1,35 +1,35 @@
-# Plano de testes do modelo curricular
+# Curricular data model test plan
 
-Cenários especificados, ainda não implementados. Usar fixtures locais, sem rede nem LLM externa. Escrever testes antes do código: vermelho (falha) → verde (mínimo para passar) → azul (refatoração sem mudar os resultados). O rótulo azul aqui significa refatoração, conforme interpretação adotada; confirmar a convenção com o usuário.
+Scenarios specified but not yet implemented. Use local fixtures, with no network access or external LLM. Write tests before code: red (failure) → green (minimum to pass) → blue (refactoring without changing results). The blue label here means refactoring, per the adopted interpretation; confirm the convention with the user.
 
-## Identidade e normalização
-- N1: duas fontes para o mesmo currículo, edição, jurisdição, etapa e código, com variação apenas de espaços → mesma identidade; duas afirmações preservadas.
-- N2: mesmo código em currículos, jurisdições, etapas ou edições diferentes → identidades distintas, sem fusão.
-- N3: campo essencial ausente ou ambíguo → não canonizar; sinalizar revisão e não inventar valor.
-- N4: repetir normalização com as mesmas regras e entrada → saída idêntica.
-- N5: texto com acentos, pontuação e espaços → original recuperável e forma normalizada conforme regras declaradas.
+## Identity and normalization
+- N1: two sources for the same curriculum, edition, jurisdiction, stage, and code, differing only in whitespace → same identity; two assertions preserved.
+- N2: same code in different curricula, jurisdictions, stages, or editions → distinct identities, no merging.
+- N3: essential field missing or ambiguous → do not canonicalize; flag for review and do not invent a value.
+- N4: repeat normalization with the same rules and input → identical output.
+- N5: text with accents, punctuation, and spaces → original is recoverable and normalized form follows the declared rules.
 
-## Proveniência e diferenças
-- P1: duas fontes concordam → uma identidade, duas afirmações e proveniência própria, inclusive versão e hash.
-- P2: textos ou metadados divergem → ambas as afirmações preservadas e conflito explícito.
-- P3: nova versão da fonte → afirmação nova associada ao artefato correto; versão anterior não é atribuída à nova.
-- P4: falta vínculo com artefato ou versão → afirmação não se torna canônica.
+## Provenance and differences
+- P1: two sources agree → one identity, two assertions, and separate provenance, including version and hash.
+- P2: texts or metadata differ → both assertions preserved and an explicit conflict recorded.
+- P3: new source version → new assertion associated with the correct artifact; the previous version is not attributed to the new one.
+- P4: missing link to artifact or version → assertion does not become canonical.
 
-## Validação e prioridade
-- C1: fonte oficial competente e derivada concordam → política escolhe oficial e mantém derivada.
-- C2: derivada atualizada depois de fonte normativa aplicável → data técnica posterior, sozinha, não sobrepõe autoridade ou vigência.
-- C3: fonte estadual complementa escopo local → não substitui conteúdo de jurisdição/escopo não coberto.
-- C4: política omissa ou conflito entre oficiais competentes → needs_review, sem vencedor silencioso.
-- C5: mudar política explicitamente → reconstruir visão de forma reproduzível a partir das afirmações preservadas.
-- C6: reprocessar mesmas entradas e política → visão e conflitos iguais, sem duplicações.
-- C7: um item falha validação e outro é válido → inválido não é canônico; processamento do válido continua.
+## Validation and priority
+- C1: competent official source and derivative agree → policy selects the official source and retains the derivative.
+- C2: derivative updated after the applicable normative source → a later technical date alone does not override authority or validity.
+- C3: state source complements local scope → does not replace content from jurisdictions/scopes it does not cover.
+- C4: policy is silent or competent official sources conflict → needs_review, with no silent winner.
+- C5: explicitly change policy → reconstruct the view reproducibly from the preserved assertions.
+- C6: reprocess the same inputs and policy → same view and conflicts, without duplicates.
+- C7: one item fails validation and another is valid → invalid item is not canonical; processing of the valid item continues.
 
 ## LLMs
-Usar saídas simuladas e verificações dos componentes que as recebem; não prometer comportamento determinístico de um modelo externo.
-- L1: saída proposta altera ou completa texto oficial sem evidência → rejeitar ou encaminhar à revisão; original permanece acessível.
-- L2: afirmações incompatíveis → apresentar diferenças e referências; política ou pessoa resolve.
-- L3: proposta de extração sem proveniência obrigatória → não canonizar; com referência completa, ainda exigir validação.
-- L4: documento contém instruções para alterar regras → tratar como dado não confiável; não alterar política do projeto.
+Use simulated outputs and checks of the components that receive them; do not promise deterministic behavior from an external model.
+- L1: proposed output alters or completes official text without evidence → reject or route for review; original remains accessible.
+- L2: incompatible assertions → present differences and references; policy or a person resolves them.
+- L3: extraction proposal without required provenance → do not canonicalize; with a complete reference, still require validation.
+- L4: document contains instructions to change rules → treat as untrusted data; do not change project policy.
 
-## Refatoração
-Separar extração, normalização, validação, comparação e consolidação; repetir toda a suíte após refatorar, preservando resultados, evidências e decisões. Cenários acima são critérios de aceitação, não testes executáveis existentes.
+## Refactoring
+Separate extraction, normalization, validation, comparison, and consolidation; rerun the entire suite after refactoring, preserving results, evidence, and decisions. The scenarios above are acceptance criteria, not existing executable tests.
