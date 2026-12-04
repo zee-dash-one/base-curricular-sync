@@ -17,7 +17,7 @@ Scenarios specified but not yet implemented. Use local fixtures, with no network
 
 ## Validation and priority
 - C1: competent official source and derivative agree → policy selects the official source and retains the derivative.
-- C2: derivative updated after the applicable normative source → a later technical date alone does not override authority or validity.
+- C2: derivative updated after the applicable normative source → a later technical date alone does not override authority or in-force status.
 - C3: state source complements local scope → does not replace content from jurisdictions/scopes it does not cover.
 - C4: policy is silent or competent official sources conflict → needs_review, with no silent winner.
 - C5: explicitly change policy → reconstruct the view reproducibly from the preserved assertions.
